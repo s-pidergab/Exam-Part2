@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>page 1</title>
-    
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <form class="form1">
@@ -13,26 +13,6 @@
         <button name="submit" type="submit">Log in</button>
     </form>
     
-    <script>
-        const form1 = document.querySelector('.form1');
-
-        form1.addEventListener('submit', event => {
-            event.preventDefault();
-
-            const formdata = new FormData(form1);
-            const data = Object.fromEntries(formdata);
-
-            fetch('https://prelim-exam.onrender.com/signup', {
-                method: 'POST',
-                headers: {
-                    "Content-Type": "application/jhttps://prelim-exam.onrender.com/son"
-                },
-                body: JSON.stringify(data)
-            })
-            .then(response => response.json())
-            .then(data => console.log(data))
-            .catch(error => console.log(eroor));
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
