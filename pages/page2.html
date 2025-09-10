@@ -10,6 +10,16 @@
     <div><h2 id="message"></h2></div>
 
 
-    <script src="script.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => {
+    const output = document.getElementById('message');
+    const urlParams = new URLSearchParams(window.location.search);
+    const message = urlParams.get('message');
+
+    if (message) {
+        output.textContent = decodeURIComponent(message);
+    } else {
+        output.textContent = 'No message received.';
+    }
+});</script>
 </body>
 </html>

@@ -13,6 +13,35 @@
         <button name="submit" type="submit">Log in</button>
     </form>
     
-    <script src="script.js"></script>
+    <script>const form1 = document.querySelector('.form1');
+
+form1.addEventListener('submit', event => {
+    event.preventDefault(); 
+
+    const formdata = new FormData(form1);
+    const data = Object.fromEntries(formdata);
+
+    fetch('https://prelim-exam.onrender.com/signup', {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(messages => {
+            if (messages && messages.length > 0) {
+                const messageText = messages[0].text;
+                window.location.href = `page2.html?message=${encodeURIComponent(messageText)}`;
+            } else {
+                console.log('No messages available.');
+                window.location.href = `page2.html?message=${encodeURIComponent('No messages available.')}`;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        });
+});</script>
 </body>
 </html>
