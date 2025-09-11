@@ -7,19 +7,69 @@
      <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div><h2 id="message"></h2></div>
+    <div>
+        <h2 id="message"></h2>
+        <form class="form1">
+        <input type="text" id="username-input" name="username" readonly><br>
+        <input type="text" id="password-input" name="password" readonly><br>
+        <input type="number" id="age-input" name="age" placeholder="age"><br>
+        <button name="submit" type="submit">Sign up</button>
+    </form>
+    </div>
 
 
-    <script>document.addEventListener('DOMContentLoaded', () => {
-    const output = document.getElementById('message');
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    
     const urlParams = new URLSearchParams(window.location.search);
     const message = urlParams.get('message');
+    const username = urlParams.get('username');
+    const password = urlParams.get('password');
 
     if (message) {
-        output.textContent = decodeURIComponent(message);
-    } else {
-        output.textContent = 'No message received.';
+        document.getElementById('message').textContent = decodeURIComponent(message);
     }
-});</script>
+    
+    if (username) {
+        document.getElementById('username-input').value = decodeURIComponent(username);
+    }
+    
+    if (password) {
+        document.getElementById('password-input').value = decodeURIComponent(password);
+    }
+}) 
+    const form1 = document.querySelector('.form1');
+    form1.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const formdata = new FormData(form1);
+        const data = Object.fromEntries(formdata);
+
+        fetch('https://prelim-exam.onrender.com/signup',{
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(Response => Response.json())
+        .then(data => {
+            if (data.message && data.id && data.code){
+                const message = data.message;
+                const id = data.id;
+                const code = data.code;
+
+                window.location.href = `page3.html?message=${encodeURIComponent(message)}&id=${encodeURIComponent(id)}&code=${encodeURIComponent(code)}`;
+            } else {
+                console.error('Invalid response from server:', data);
+                alert('An unexpected response was received. Please try again.');
+            }
+        })
+        .catch(error => {
+        console.error('Fetch error:', error);
+        alert('An error occurred. Please check the console for details.');
+    });
+    });
+    </script>
 </body>
 </html>

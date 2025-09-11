@@ -7,16 +7,19 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div>
     <form class="form1">
-        <input name="username" type="text" placeholder="username"><br>
-        <input name="pass" type="password" placeholder="password"><br>
-        <button name="submit" type="submit">Log in</button>
+        <input name="username" id="username" type="text" placeholder="username"><br>
+        <input name="password" id="password" type="text" placeholder="password"><br>
+        <button name="submit" type="submit">Sign up</button>
     </form>
+    </div>
     
-    <script>const form1 = document.querySelector('.form1');
+    <script>
+    const form1 = document.querySelector('.form1');
 
 form1.addEventListener('submit', event => {
-    event.preventDefault(); 
+    event.preventDefault(); // Prevents the default form submission and page reload.
 
     const formdata = new FormData(form1);
     const data = Object.fromEntries(formdata);
@@ -30,18 +33,23 @@ form1.addEventListener('submit', event => {
         })
         .then(response => response.json())
         .then(messages => {
-            if (messages && messages.length > 0) {
-                const messageText = messages[0].text;
-                window.location.href = `page2.html?message=${encodeURIComponent(messageText)}`;
+            // Check if the response is a single object with a 'message' property
+            if (messages.message) {
+                const messageText = messages.message;
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                window.location.href = `pages/page2.html?message=${encodeURIComponent(messageText)}&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
             } else {
-                console.log('No messages available.');
-                window.location.href = `page2.html?message=${encodeURIComponent('No messages available.')}`;
+                console.log('No messages available in the expected format.');
+                window.location.href = `pages/page2.html?message=${encodeURIComponent('No messages were received in the correct format.')}`;
             }
         })
         .catch(error => {
             console.error('Error:', error);
             alert('An error occurred. Please try again.');
         });
-});</script>
+});
+    </script>
 </body>
 </html>
