@@ -4,11 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>page 3</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        h3 {
+        display: inline-block;
+        }
+    </style>
 </head>
 <body>
-    <h2 id="message"></h2>
-    <h3>Code: </h3><h3 id="code"></h3>
-    <h3>ID: </h3><h3 id="id"></h3>
+    <div>
+        <h2 id="message"></h2>
+        <h3>Code: </h3> <h3 id="code"></h3><br>
+        <h3>ID: </h3> <h3 id="id"></h3>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -23,11 +31,11 @@
     }
     
     if (id) {
-        document.getElementById('id').value = decodeURIComponent(id);
+        document.getElementById('id').textContent = decodeURIComponent(id);
     }
     
     if (code) {
-        document.getElementById('code').value = decodeURIComponent(code);
+        document.getElementById('code').textContent = decodeURIComponent(code);
     }
 }) 
     </script>
